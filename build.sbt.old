@@ -1,0 +1,44 @@
+name := "iot-temperature-monitoring"
+
+version := "1.0"
+
+scalaVersion := "2.12.18"
+
+// Versions des dépendances
+val sparkVersion = "3.4.1"
+val kafkaVersion = "3.4.0"
+
+// Dépendances Spark
+libraryDependencies ++= Seq(
+  // Spark Core
+  "org.apache.spark" %% "spark-core" % sparkVersion,
+  
+  // Spark SQL pour DataFrames et tables
+  "org.apache.spark" %% "spark-sql" % sparkVersion,
+  
+  // Spark Streaming pour le traitement temps réel
+  "org.apache.spark" %% "spark-streaming" % sparkVersion,
+  
+  // Kafka integration pour Spark Streaming
+  "org.apache.spark" %% "spark-sql-kafka-0-10" % sparkVersion,
+  
+  // Kafka client pour le producteur
+  "org.apache.kafka" % "kafka-clients" % kafkaVersion,
+  
+  // JSON parsing
+  "org.json4s" %% "json4s-native" % "4.0.6",
+  "org.json4s" %% "json4s-jackson" % "4.0.6"
+)
+
+// Options de compilation
+scalacOptions ++= Seq(
+  "-deprecation",
+  "-feature",
+  "-unchecked"
+)
+
+// Options JVM pour limiter la mémoire (PC modeste)
+javaOptions ++= Seq(
+  "-Xmx2g",
+  "-Xms512m"
+)

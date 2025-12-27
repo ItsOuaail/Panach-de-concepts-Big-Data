@@ -1,0 +1,36 @@
+# Scala / sbt
+target/
+project/target/
+project/project/
+.bsp/
+.scala_dependencies
+.worksheet
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+*.log
+
+# Données et résultats (ne pas versionner, trop gros)
+data/sensor_readings/
+data/results/
+data/checkpoints/
+data/input/*.json
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporaires
+*.tmp
+*.bak
+*.cache
